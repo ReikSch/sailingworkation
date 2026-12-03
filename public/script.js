@@ -146,7 +146,7 @@ document.querySelectorAll('[data-booking-form]').forEach(form=>{
   status.textContent=en?'Sending your enquiry…':'Deine Anfrage wird gesendet…';
   status.classList.remove('is-error');
 
-  // Warn if FormSubmit's email service responds slowly, without claiming success early.
+  // Warn if the email service responds slowly, without claiming success early.
   const slowNotice=setTimeout(()=>{
    status.textContent=en
     ?'Our email service is taking longer than usual. Please keep this page open and do not submit again.'
@@ -154,17 +154,18 @@ document.querySelectorAll('[data-booking-form]').forEach(form=>{
   },10000);
 
   try{
-   const endpoint=form.action.replace('https://formsubmit.co/','https://formsubmit.co/ajax/');
-   // FormSubmit supports URL-encoded AJAX submissions. This avoids the
-   // cross-origin JSON OPTIONS preflight and preserves repeated form fields.
+   const endpoint=form.action;
    const payload=new URLSearchParams(new FormData(form));
+   payload.set('trip_ids',[...form.querySelectorAll('[data-trip-option]:checked')].map(opt=>opt.dataset.id).join(','));
+   if(!payload.get('trip_ids'))throw new Error('trips');
+   if(!payload.get('cf-turnstile-response'))throw new Error('turnstile');
    const response=await fetch(endpoint,{
     method:'POST',
     headers:{'Accept':'application/json'},
     body:payload
    });
    const result=await response.json().catch(()=>({}));
-   if(!response.ok || (result.success!==true && result.success!=='true') || result.error)throw new Error(result.message||'Submission failed');
+   if(!response.ok || (result.success!==true && result.success!=='true') || result.error)throw new Error(result.error||'Submission failed');
    trackEvent('booking_inquiry_success',{form_name:'booking_inquiry'});
    if(form.querySelector('[data-waitlist]')?.checked)trackEvent('waitlist_signup',{form_name:'booking_inquiry',transport_type:'beacon'});
    try{sessionStorage.setItem('sailing_inquiry_confirmation',String(Date.now()))}catch{}
@@ -183,6 +184,10 @@ document.querySelectorAll('[data-booking-form]').forEach(form=>{
    status.textContent=en
     ?'The email service did not confirm delivery. Your enquiry may already have arrived. Please contact us by email before trying again.'
     :'Der E-Mail-Dienst hat den Versand nicht bestätigt. Deine Anfrage könnte bereits angekommen sein. Bitte kontaktiere uns per E-Mail, bevor du sie erneut sendest.';
+   if(err.message==='turnstile'||err.message==='missing_token')status.textContent=en?'Please complete the security check and try again.':'Bitte schließe die Sicherheitsprüfung ab und versuche es erneut.';
+   if(err.message==='trips'||err.message==='validation')status.textContent=en?'Please check your details and select at least one trip.':'Bitte überprüfe deine Angaben und wähle mindestens eine Etappe.';
+   if(err.message==='spam')status.textContent=en?'This form is for sailing enquiries only.':'Dieses Formular ist für Törnanfragen gedacht.';
+   if(window.turnstile)window.turnstile.reset();
    status.classList.add('is-error');
   }finally{
    clearTimeout(slowNotice);

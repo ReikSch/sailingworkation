@@ -15,7 +15,7 @@
  <span class="kicker">UNVERBINDLICH VORMERKEN</span>
  <h1>Dein Arbeitsplatz darf weiterziehen.</h1>
  <p>Wähle eine oder mehrere aufeinanderfolgende Etappen und schick uns eine kostenlose, unverbindliche Anfrage – noch keine Buchung und keine Zahlung. Wir prüfen persönlich Crew-Fit, Verfügbarkeit und die Anforderungen deines Jobs. Erst unsere ausdrückliche Annahme und der Eingang der 50-%-Anzahlung machen die Buchung verbindlich. Als Sabbatical gekennzeichnete Etappen passen besser zu unserer Schwesterseite.</p>
- <form class="booking-form" action="https://formsubmit.co/booking@sailingworkation.com" method="POST" data-booking-form>
+ <form class="booking-form" action="/api/inquiry" method="POST" data-booking-form>
   <div class="form-grid">
     <label><span>Name *</span><input type="text" name="Name" autocomplete="name" required></label>
     <label><span>E-Mail *</span><input type="email" name="email" autocomplete="email" required></label>
@@ -54,14 +54,14 @@
   <label class="check"><input type="checkbox" name="Early-Access" value="Ja" data-waitlist><span>Ich möchte auch über neue Termine, freie Plätze und weitere Törns informiert werden.</span></label>
   <label class="check"><input type="checkbox" name="Datenschutzerklärung gelesen" value="Ja" required><span>Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a> gelesen.</span></label>
   <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
-  <input type="hidden" name="_blacklist" value="tourist-group.com,touristferry.com"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_subject" value="Sailing Workation – neue Törnanfrage">
   <input type="hidden" name="_next" value="https://sailingworkation.com/danke/">
+  <input type="hidden" name="language" value="de">
+  <div class="cf-turnstile" data-sitekey="0x4AAAAAAGd6VTSLbOy-4G7e" data-action="inquiry" data-language="de" data-appearance="interaction-only"></div>
   <button class="form-submit" type="submit">Unverbindliche Anfrage senden <span>→</span></button>
   <p class="form-note">Die Anfrage ist unverbindlich und noch keine Buchung. Wir melden uns persönlich bei dir.</p>
  </form>
 </div></section><section class="booking-state"><div class="shell reveal"><h2>Bewerbung statt Sofortbuchung</h2><p>Eine Anfrage ist noch keine Buchung. Da wir mehrere Wochen auf engem Raum zusammenleben, stellen wir die Crew bewusst zusammen. Nach deiner Anfrage melden wir uns persönlich, klären offene Fragen und prüfen gemeinsam, ob der Törn für beide Seiten passt. Erst nach unserer Bestätigung und Eingang der 50-%-Anzahlung ist dein Platz verbindlich gebucht.</p></div></section><section class="booking-state"><div class="shell reveal"><h2>Zahlung & Stornierung</h2><p>Nach unserer Zusage werden 50 % des Törnpreises als Anzahlung fällig, die restlichen 50 % 30 Tage vor Törnstart. Bei Stornierung fallen mehr als 60 Tage vor Start 20 %, 60–31 Tage vorher 50 % und ab 30 Tage vorher 100 % des Törnpreises an. Eine selbst benannte Ersatzperson übernimmt den Platz nicht automatisch, da wir die Crew persönlich auswählen. Können wir den Platz selbst passend neu besetzen, können wir die Stornokosten freiwillig entsprechend reduzieren.</p></div></section></main>
 <footer class="sw-footer"><div class="shell footer-bottom"><span>© 2026 Sailing Workation · R16 Consulting LLC</span><span>Work remotely. Sail somewhere new.</span></div></footer>
-<script src="/script.js?v=75"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><script src="/script.js?v=76"></script>
 
 </body></html>
