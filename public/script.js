@@ -96,7 +96,6 @@ document.querySelectorAll('[data-booking-form]').forEach(form=>{
  },{once:true});
  form.addEventListener('submit',()=>{
   trackEvent('booking_inquiry_submit',{form_name:'booking_inquiry',transport_type:'beacon'});
-  if(form.querySelector('[data-waitlist]')?.checked)trackEvent('waitlist_signup',{form_name:'booking_inquiry',transport_type:'beacon'});
  });
 });
 
@@ -106,6 +105,27 @@ document.querySelectorAll('[data-booking-form]').forEach(form=>{
  form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(form.dataset.submitting==='1')return;
+  // Reject the existing honeypot and known unsolicited directory campaigns
+  // before making a request or recording a confirmed lead.
+  const values=new FormData(form);
+  const spamPattern=/(?:tourist-group|touristferry)\.com\b/i;
+  const spam=String(values.get('_honey')||'').trim() ||
+   [...values.entries()].some(([key,value])=>!key.startsWith('_') && spamPattern.test(String(value)));
+  if(spam){
+   let warning=form.querySelector('[data-form-status]');
+   if(!warning){
+    warning=document.createElement('p');
+    warning.className='form-status';
+    warning.setAttribute('data-form-status','');
+    warning.setAttribute('role','alert');
+    form.querySelector('.form-submit')?.insertAdjacentElement('afterend',warning);
+   }
+   warning.textContent=document.documentElement.lang==='en'
+    ?'This form is for sailing enquiries only. Please contact us by email for other requests.'
+    :'Dieses Formular ist für Törnanfragen gedacht. Bitte kontaktiere uns für andere Anliegen per E-Mail.';
+   warning.classList.add('is-error');
+   return;
+  }
   form.dataset.submitting='1';
 
   const btn=form.querySelector('.form-submit');
@@ -144,8 +164,9 @@ document.querySelectorAll('[data-booking-form]').forEach(form=>{
     body:payload
    });
    const result=await response.json().catch(()=>({}));
-   if(!response.ok || result.success===false || result.success==='false' || result.error)throw new Error(result.message||'Submission failed');
+   if(!response.ok || (result.success!==true && result.success!=='true') || result.error)throw new Error(result.message||'Submission failed');
    trackEvent('booking_inquiry_success',{form_name:'booking_inquiry'});
+   if(form.querySelector('[data-waitlist]')?.checked)trackEvent('waitlist_signup',{form_name:'booking_inquiry',transport_type:'beacon'});
    try{sessionStorage.setItem('sailing_inquiry_confirmation',String(Date.now()))}catch{}
 
    const next=form.querySelector('input[name="_next"]')?.value;
