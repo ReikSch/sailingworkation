@@ -124,3 +124,6 @@ a:focus-visible,summary:focus-visible {outline:3px solid #0b8d95;outline-offset:
  .compact-subpage .sub-hero {padding:112px 0 42px}
  .compact-subpage .crew-trust,.compact-subpage .faq,.compact-subpage .boat,.compact-subpage .myelli-gallery {padding-top:38px;padding-bottom:42px}
 }
+
+.legacy-anchor{position:relative;display:block;top:-105px;height:0;width:0;visibility:hidden}
+.compact-subpage .crew-photo-buddy img{object-position:75% center}
