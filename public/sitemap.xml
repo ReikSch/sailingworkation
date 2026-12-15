@@ -12,4 +12,7 @@
   <url><loc>https://sailingworkation.com/en/legal-notice/</loc><xhtml:link rel="alternate" hreflang="de" href="https://sailingworkation.com/impressum/"/><xhtml:link rel="alternate" hreflang="en" href="https://sailingworkation.com/en/legal-notice/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sailingworkation.com/impressum/"/></url>
   <url><loc>https://sailingworkation.com/datenschutz/</loc><xhtml:link rel="alternate" hreflang="de" href="https://sailingworkation.com/datenschutz/"/><xhtml:link rel="alternate" hreflang="en" href="https://sailingworkation.com/en/privacy/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sailingworkation.com/datenschutz/"/></url>
   <url><loc>https://sailingworkation.com/en/privacy/</loc><xhtml:link rel="alternate" hreflang="de" href="https://sailingworkation.com/datenschutz/"/><xhtml:link rel="alternate" hreflang="en" href="https://sailingworkation.com/en/privacy/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sailingworkation.com/datenschutz/"/></url>
+  <url><loc>https://sailingworkation.com/team/</loc></url>
+  <url><loc>https://sailingworkation.com/boot/</loc></url>
+  <url><loc>https://sailingworkation.com/faq/</loc></url>
 </urlset>
